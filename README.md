@@ -50,7 +50,7 @@ server
 * Register admin
 * Login admin
 * Logout admin
-* [Authentication (client and server)](https://gitlab.com/barcelonacodeschool/authentication_JWT)
+* [Authentication (client and server)](https://github.com/barcelonacodeschool/authentication_JWT)
 * Add products
 * remove products
 * update products
@@ -65,7 +65,7 @@ server
 * go to checkout page
 * payment (stripe)
 * send email confirmation
-* [Mailer example repo](https://gitlab.com/barcelonacodeschool/nodemailer_sending_emails)
+* [Mailer example repo](https://github.com/barcelonacodeschool/nodemailer_sending_emails)
 * update stock
 * send contact email
 
