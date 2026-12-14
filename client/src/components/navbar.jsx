@@ -1,0 +1,26 @@
+import { Link, useNavigate } from "react-router";
+
+function Navbar() {
+  const navigate = useNavigate();
+  const token = localStorage.getItem("token");
+
+  const logout = () => {
+    localStorage.removeItem("token");
+    navigate("/");
+  };
+  return (
+    <nav>
+      <Link to="/">Inicio</Link>
+      {token ? (
+        <>
+          <Link to="/admin">Admin</Link>
+          <button onClick={logout}>Logout</button>
+        </>
+      ) : (
+        <Link to="/user/login">Login</Link>
+      )}
+    </nav>
+  );
+}
+
+export default Navbar;
