@@ -1,12 +1,18 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { getProducts, createProduct, deleteProduct } from "../api/products";
+import {
+  getProducts,
+  createProduct,
+  updateProduct,
+  deleteProduct,
+} from "../api/products";
 
 const empty = { name: "", price: "", description: "", image: "", stock: "" };
 
 function Admin() {
   const [products, setProducts] = useState([]);
   const [form, setForm] = useState(empty);
+  const [editingId, setEditingId] = useState(null);
 
   useEffect(() => {
     const loadProducts = async () => {
@@ -17,36 +23,65 @@ function Admin() {
   }, []);
 
   const remove = async (id) => {
-    await deleteProduct(id);
-    setProducts(products.filter((p) => p._id !== id));
+    try {
+      await deleteProduct(id);
+      setProducts(products.filter((p) => p._id !== id));
+      if (editingId === id) cancelEdit();
+    } catch (err) {
+      alert(err.response?.data?.data || "the product is actually in use");
+    }
   };
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const create = async (e) => {
+  const startEdit = (product) => {
+    setEditingId(product._id);
+    setForm({
+      name: product.name,
+      price: product.price,
+      description: product.description,
+      image: product.image || "",
+      stock: product.stock,
+    });
+  };
+
+  const cancelEdit = () => {
+    setEditingId(null);
+    setForm(empty);
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    const data = {
+      ...form,
+      price: Number(form.price),
+      stock: Number(form.stock),
+    };
     try {
-      const res = await createProduct({
-        ...form,
-        price: Number(form.price),
-        stock: Number(form.stock),
-      });
-      setProducts([...products, res.data.data]);
-      setForm(empty);
+      if (editingId) {
+        const res = await updateProduct({ _id: editingId, ...data });
+        setProducts(
+          products.map((p) => (p._id === editingId ? res.data.data : p)),
+        );
+      } else {
+        const res = await createProduct(data);
+        setProducts([...products, res.data.data]);
+      }
+      cancelEdit();
     } catch (error) {
-      alert(error.response?.data?.data || "error creating product");
+      alert(error.response?.data?.data || "error saving product");
     }
   };
 
   return (
     <div>
       <h1>Admin</h1>
-      <form onSubmit={create}>
+      <form onSubmit={handleSubmit}>
         <input
           name="name"
-          placeholder="Nombre"
+          placeholder="Name"
           value={form.name}
           onChange={handleChange}
           required
@@ -56,7 +91,7 @@ function Admin() {
           type="number"
           min="0"
           step="0.01"
-          placeholder="Precio"
+          placeholder="Price"
           value={form.price}
           onChange={handleChange}
           required
@@ -83,7 +118,12 @@ function Admin() {
           onChange={handleChange}
           required
         />
-        <button>Crear</button>
+        <button>{editingId ? "Save" : "Create"}</button>
+        {editingId && (
+          <button type="button" onClick={cancelEdit}>
+            Cancel
+          </button>
+        )}
       </form>
 
       {products.map((product) => (
@@ -96,6 +136,7 @@ function Admin() {
           {product.image && (
             <img src={product.image} alt={product.name} width="200" />
           )}
+          <button onClick={() => startEdit(product)}>Edit</button>
           <button onClick={() => remove(product._id)}>X</button>
         </div>
       ))}

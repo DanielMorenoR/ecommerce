@@ -9,7 +9,7 @@ const register = async (req, res) => {
   }
   const exist = await User.findOne({ email: email.toLowerCase() });
   if (exist) {
-    return res.status(409).json("user already exist");
+    return res.status(409).json({ ok: true, data: "user already exist" });
   }
   const hash = await bcrypt.hash(password, 10);
   const newUser = await User.create({

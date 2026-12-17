@@ -1,6 +1,8 @@
 import axios from "axios";
 import { URL } from "../config";
 
+export const updateProduct = (product) =>
+  axios.post(`${URL}/products/update`, product, auth());
 const auth = () => ({
   headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
 });

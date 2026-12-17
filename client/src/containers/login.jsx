@@ -14,8 +14,8 @@ export default function Login() {
       const res = await loginUser(email, password);
       localStorage.setItem("token", res.data.data);
       navigate("/");
-    } catch {
-      setError("email or password incorrect");
+    } catch (err) {
+      alert(err.response?.data?.data || "could not connect to the server");
     }
   };
   return (

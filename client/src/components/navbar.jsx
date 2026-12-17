@@ -10,14 +10,17 @@ function Navbar() {
   };
   return (
     <nav>
-      <Link to="/">Inicio</Link>
+      <Link to="/">Main</Link>
       {token ? (
         <>
           <Link to="/admin">Admin</Link>
           <button onClick={logout}>Logout</button>
         </>
       ) : (
-        <Link to="/user/login">Login</Link>
+        <>
+          <Link to="/user/login">Login</Link>
+          <Link to="/user/register">Register</Link>
+        </>
       )}
     </nav>
   );
