@@ -1,8 +1,22 @@
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
+import { verifyToken } from "../api/users";
 
 function Navbar() {
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
+  const [isAdmin, setIsAdmin] = useState("false");
+  useEffect(() => {
+    const check = async () => {
+      try {
+        await verifyToken();
+        setIsAdmin(true);
+      } catch {
+        setIsAdmin(false);
+      }
+    };
+    check();
+  }, [location.pathname]);
 
   const logout = () => {
     localStorage.removeItem("token");
@@ -13,7 +27,7 @@ function Navbar() {
       <Link to="/">Main</Link>
       {token ? (
         <>
-          <Link to="/admin">Admin</Link>
+          {isAdmin && <Link to="/admin">Admin</Link>}
           <button onClick={logout}>Logout</button>
         </>
       ) : (
