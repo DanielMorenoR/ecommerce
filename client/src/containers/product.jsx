@@ -1,11 +1,12 @@
 import { useParams } from "react-router";
 import axios from "axios";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { URL } from "../config";
-
+import { CartContext } from "../context/cartContext";
 function Product() {
   const [product, setProduct] = useState(null);
   const { product_id } = useParams();
+  const { addToCart } = useContext(CartContext);
 
   useEffect(() => {
     const getProduct = async () => {
@@ -24,6 +25,7 @@ function Product() {
       <p>{product.description}</p>
       <p>{product.price} €</p>
       <p>Stock: {product.stock}</p>
+      <button onClick={() => addToCart(product)}>Add to cart</button>
     </div>
   );
 }

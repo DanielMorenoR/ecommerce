@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useLocation } from "react-router";
 import { verifyToken } from "../api/users";
 
 function Navbar() {
   const navigate = useNavigate();
+  const location = useLocation();
   const token = localStorage.getItem("token");
-  const [isAdmin, setIsAdmin] = useState("false");
+  const [isAdmin, setIsAdmin] = useState(false);
   useEffect(() => {
     const check = async () => {
       try {
@@ -25,6 +26,7 @@ function Navbar() {
   return (
     <nav>
       <Link to="/">Main</Link>
+      <Link to="/cart">Cart</Link>
       {token ? (
         <>
           {isAdmin && <Link to="/admin">Admin</Link>}
